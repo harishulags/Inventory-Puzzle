@@ -32,3 +32,7 @@ Single-screen 2D HTML5 Canvas & JavaScript adventure-puzzle game built around on
 - git add .
 git commit -m "Initial commit - Create Inventory Puzzle 2D game project"
 git push
+
+git add .
+git commit -m "Add basic game scene and project structure"
+git push
