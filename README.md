@@ -52,3 +52,6 @@ git push
 git add .
 git commit -m "Implement item pickup and drop functionality"
 
+git add .
+git commit -m "Document future enhancements and project scope"
+
