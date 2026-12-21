@@ -29,3 +29,6 @@ Single-screen 2D HTML5 Canvas & JavaScript adventure-puzzle game built around on
 - `src/sprites.js` — Procedural 2D Canvas sprites for items, explorer, props, blockers, and backgrounds
 - `src/levels.js` — Level 1 and Level 2 layout, items, puzzles, hints, and moving blocker definitions
 - `src/game.js` — Main loop, sprite collision, inventory logic, scoring/timer HUD, and win/lose states
+- git add .
+git commit -m "Initial commit - Create Inventory Puzzle 2D game project"
+git push
