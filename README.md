@@ -71,3 +71,7 @@ git add .
 git commit -m "Add item pickup and drop mechanics"
 git push
 
+git add .
+git commit -m "Implement drag and drop functionality"
+git push
+
