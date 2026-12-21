@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Puzzle — Adventure G0641</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud-bar" aria-label="Game HUD">
+      <div class="hud-brand">
+        <span class="brand-badge">G0641</span>
+        <div class="brand-titles">
+          <h1>Inventory Puzzle</h1>
+          <span id="hud-level-name" class="level-subtitle">Level 1 · Sunlit Courtyard</span>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric-card" title="Solved unexpected-use puzzles">
+          <span class="metric-label">Puzzles</span>
+          <span id="hud-puzzles" class="metric-value">0 / 3</span>
+        </div>
+        <div class="metric-card" title="Current score">
+          <span class="metric-label">Score</span>
+          <span id="hud-score" class="metric-value">0</span>
+        </div>
+        <div class="metric-card" id="hud-timer-card" title="Timer status">
+          <span class="metric-label" id="hud-timer-label">Training Time</span>
+          <span id="hud-timer" class="metric-value">00:00</span>
+        </div>
+        <div class="metric-card hidden" id="hud-hp-card" title="Remaining bumps before lockout">
+          <span class="metric-label">Stability</span>
+          <span id="hud-hp" class="metric-value hearts">♥♥♥</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-hint" class="hud-btn" type="button" title="Show a clever hint (H)">
+          Hint
+        </button>
+        <button id="btn-mute" class="hud-btn" type="button" title="Toggle sound effects" aria-pressed="false">
+          SFX: On
+        </button>
+        <button id="btn-restart" class="hud-btn accent" type="button" title="Restart current level (R)">
+          Restart
+        </button>
+      </div>
+    </header>
+
+    <!-- Single-Screen Canvas Stage -->
+    <main class="stage-wrap">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Inventory Puzzle game screen"></canvas>
+
+        <!-- Start / Intro Overlay -->
+        <div id="overlay-start" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="start-title">
+          <div class="overlay-card">
+            <div class="overlay-pill">ADVENTURE G0641 · 2D HTML5 CANVAS</div>
+            <h2 id="start-title">Inventory Puzzle</h2>
+            <p class="overlay-desc">
+              Collect everyday objects and use them in <strong>unexpected environmental contexts</strong> to unlock each exit gate.
+            </p>
+            <div class="level-preview-grid">
+              <div class="level-chip">
+                <strong>Level 1 · Training</strong>
+                <span>Sunlit Courtyard · No time limit · Learn unexpected uses</span>
+              </div>
+              <div class="level-chip warn">
+                <strong>Level 2 · Escalation</strong>
+                <span>Clockwork Vault · Moving blockers · 90s countdown</span>
+              </div>
+            </div>
+            <div class="control-strip">
+              <span><kbd>WASD</kbd>/<kbd>Arrows</kbd> or Click to Move</span>
+              <span><kbd>1</kbd>–<kbd>4</kbd> Select Item</span>
+              <span><kbd>E</kbd>/<kbd>Space</kbd> or Click to Use</span>
+              <span><kbd>R</kbd> Restart</span>
+            </div>
+            <div class="overlay-buttons">
+              <button id="btn-start-l1" class="primary-btn" type="button">Play Level 1</button>
+              <button id="btn-start-l2" class="secondary-btn" type="button">Jump to Level 2</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Level Complete / Win / Lose Overlay -->
+        <div id="overlay-result" class="overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+          <div class="overlay-card">
+            <div id="result-badge" class="overlay-pill">LEVEL CLEAR</div>
+            <h2 id="result-title">Gate Unlocked!</h2>
+            <p id="result-desc" class="overlay-desc"></p>
+            <div class="result-stats">
+              <div><span class="stat-k">Score</span><span id="result-score" class="stat-v">0</span></div>
+              <div><span class="stat-k">Time</span><span id="result-time" class="stat-v">00:00</span></div>
+              <div><span class="stat-k">Clever Uses</span><span id="result-uses" class="stat-v">0</span></div>
+            </div>
+            <div class="overlay-buttons">
+              <button id="btn-result-primary" class="primary-btn" type="button">Next Level</button>
+              <button id="btn-result-secondary" class="secondary-btn" type="button">Restart Level</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Inventory & Status Dock -->
+      <section class="bottom-dock" aria-label="Inventory and objective status">
+        <div class="inventory-panel">
+          <span class="dock-label">Inventory</span>
+          <div id="inventory-slots" class="inventory-slots"></div>
+        </div>
+
+        <div class="status-panel">
+          <div class="status-top">
+            <span class="dock-label" id="status-tag">Objective</span>
+            <span id="level-switcher" class="level-switcher">
+              <button id="btn-pick-l1" class="mini-tab active" type="button">L1</button>
+              <button id="btn-pick-l2" class="mini-tab" type="button">L2</button>
+            </span>
+          </div>
+          <p id="status-message" class="status-message">
+            Pick up the quirky items around the courtyard and test them on obstacles!
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="src/audio.js"></script>
+  <script src="src/sprites.js"></script>
+  <script src="src/levels.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
