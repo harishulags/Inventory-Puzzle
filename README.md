@@ -87,3 +87,8 @@ git add .
 git commit -m "Add item selection and usage functionality"
 git push
 
+git add .
+git commit -m "Design game UI and navigation buttons"
+git push
+
+
