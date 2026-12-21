@@ -95,5 +95,9 @@ git add .
 git commit -m "Add game instructions and player guidance"
 git push
 
+git add .
+git commit -m "Add developer details - Dharshini T, MSc Data Science"
+
+
 
 
