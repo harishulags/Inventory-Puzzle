@@ -66,3 +66,8 @@ git push
 git add .
 git commit -m "Create inventory slots and item storage"
 git push
+
+git add .
+git commit -m "Add item pickup and drop mechanics"
+git push
+
