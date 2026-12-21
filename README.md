@@ -91,4 +91,9 @@ git add .
 git commit -m "Design game UI and navigation buttons"
 git push
 
+git add .
+git commit -m "Add game instructions and player guidance"
+git push
+
+
 
