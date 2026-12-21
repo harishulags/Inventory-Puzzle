@@ -44,3 +44,7 @@ git push
 git add .
 git commit -m "Implement player movement and collision detection"
 git push
+
+git add .
+git commit -m "Design game environment and background"
+git push
