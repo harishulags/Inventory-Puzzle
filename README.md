@@ -83,4 +83,7 @@ git add .
 git commit -m "Implement item-based puzzle solving logic"
 git push
 
+git add .
+git commit -m "Add item selection and usage functionality"
+git push
 
