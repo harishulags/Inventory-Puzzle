@@ -63,3 +63,6 @@ git add .
 git commit -m "Implement item collection functionality"
 git push
 
+git add .
+git commit -m "Create inventory slots and item storage"
+git push
