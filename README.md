@@ -75,3 +75,7 @@ git add .
 git commit -m "Implement drag and drop functionality"
 git push
 
+git add .
+git commit -m "Add puzzle objects and interactive elements"
+git push
+
