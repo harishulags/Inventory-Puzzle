@@ -36,3 +36,7 @@ git push
 git add .
 git commit -m "Add basic game scene and project structure"
 git push
+
+git add .
+git commit -m "Create player character and movement controls"
+git push
