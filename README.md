@@ -48,3 +48,7 @@ git push
 git add .
 git commit -m "Design game environment and background"
 git push
+
+git add .
+git commit -m "Implement item pickup and drop functionality"
+
