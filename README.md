@@ -40,3 +40,7 @@ git push
 git add .
 git commit -m "Create player character and movement controls"
 git push
+
+git add .
+git commit -m "Implement player movement and collision detection"
+git push
